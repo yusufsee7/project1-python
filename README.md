@@ -1,92 +1,208 @@
 # project1-python
 
+orders = []  # List to store user's orders
+
+
 def show_menu():
-    print("\n--- Study Planner ---")
-    print("1. Add new plan")
-    print("2. View all plans")
-    print("3. Search for plans on a specific date")
-    print("4. Delete a plan")
-    print("5. Exit")
+    print("\n--- Welcome to Our Restaurant ---")
+    print("1. Breakfast")
+    print("2. Starters")
+    print("3. Mains")
+    print("4. Desserts")
+    print("5. Beverages")
+    print("6. Get the Bill and Exit")
 
-def add_plan():
-    lesson= input("Course name: ")
-    date = input("Date (ex: 2025-10-26): ")
-    time = input("Working time (minute): ")
-    
-    with open("plans.txt", "a", encoding="utf-8") as f:
-        f.write(f"{lesson} | {date} | {time} minuted\n")
-    print(f"✅ '{lesson}' lesson added!")
 
-def show_plans():
-    print("\n--- Registered Plans ---")
-    try:
-        with open("plans.txt", "r", encoding="utf-8") as f:
-            contents = f.readlines()
-            if not contents:
-                print("No plans added yet.")
-            else:
-                for line in contents:
-                    print(line.strip())
-    except FileNotFoundError:
-        print("No plans added yet. The file will be created.")
+def show_question():
+    print("\n--- Would you like to order anything else? ---")
+    print("1. Breakfast")
+    print("2. Starters")
+    print("3. Mains")
+    print("4. Desserts")
+    print("5. Beverages")
+    print("6. Get the Bill and Exit")
 
-def search_by_date():
-    searched_date = input("Which date are you looking for? (ex: 2025-10-27): ")
-    found = False
 
-    try:
-        with open("plans.txt", "r", encoding="utf-8") as f:
-            for line in f:
-                if searched_date in line:
-                    print(line.strip())
-                    found = True
-        if not found:
-            print("❌ No plans found for this date.")
-    except FileNotFoundError:
-        print("There is no plan file yet. Please add a plan first.")
+def add_order(item):
+    """Adds an item to the order list"""
+    orders.append(item)
+    print(f"✅ Order received: {item}")
 
-def plan_delete():
-    will_be_deleted = input("Silmek istediğiniz dersin adını yazın: ")
-    found = False
 
-    try:
-        with open("plans.txt", "r", encoding="utf-8") as f:
-            plans = f.readlines()
+def show_breakfast():
+    print("\n--- 🍳 Breakfast Menu ---")
+    breakfast = {
+        "1": ("Omelette", 11),
+        "2": ("Avocado Toast", 12),
+        "3": ("Pancake", 9),
+        "4": ("Croissant", 10)
+    }
+    for key, (name, price) in breakfast.items():
+        print(f"{key}. {name} - {price} $")
 
-        new_plans = []
-        for line in plans:
-            if will_be_deleted.lower() not in line.lower():
-                new_plans.append(line)
-            else:
-                found = True
+    choice = input("\nEnter the item number to order (press Enter to go back): ")
+    if choice in breakfast:
+        item = f"{breakfast[choice][0]} - {breakfast[choice][1]} $"
+        add_order(item)
+    elif choice.strip() != "":
+        print("❌ Invalid choice!")
 
-        with open("plans.txt", "w", encoding="utf-8") as f:
-            f.writelines(new_plans)
 
-        if found:
-            print(f"🗑️ '{will_be_deleted}' plan named was deleted.")
+def show_starters():
+    print("\n--- 🧆 Starters ---")
+    starters = {
+        "1": ("Onion Rings", 7),
+        "2": ("Buffalo Wings (6 pcs)", 10),
+        "3": ("Mozzarella Sticks", 8),
+        "4": ("Crispy Calamari", 9)
+    }
+    for key, (name, price) in starters.items():
+        print(f"{key}. {name} - {price} $")
+
+    choice = input("\nEnter the item number to order (press Enter to go back): ")
+    if choice in starters:
+        item = f"{starters[choice][0]} - {starters[choice][1]} $"
+        add_order(item)
+    elif choice.strip() != "":
+        print("❌ Invalid choice!")
+
+
+def show_mains():
+    print("\n--- 🍗 Mains ---")
+    mains = {
+        "1": ("Classic Cheeseburger", 13),
+        "2": ("Pizza", 15),
+        "3": ("Fish & Chips", 15),
+        "4": ("Spaghetti", 13),
+        "5": ("Shrimp Tacos (3 pcs)", 12)
+    }
+    for key, (name, price) in mains.items():
+        print(f"{key}. {name} - {price} $")
+
+    choice = input("\nEnter the item number to order (press Enter to go back): ")
+    if choice in mains:
+        item = f"{mains[choice][0]} - {mains[choice][1]} $"
+        add_order(item)
+    elif choice.strip() != "":
+        print("❌ Invalid choice!")
+
+
+def show_desserts():
+    print("\n--- 🍰 Desserts ---")
+    desserts = {
+        "1": ("Cheesecake", 6),
+        "2": ("Chocolate Cake", 7),
+        "3": ("Tiramisu", 8),
+        "4": ("Ice Cream", 3)
+    }
+    for key, (name, price) in desserts.items():
+        print(f"{key}. {name} - {price} $")
+
+    choice = input("\nEnter the item number to order (press Enter to go back): ")
+    if choice in desserts:
+        item = f"{desserts[choice][0]} - {desserts[choice][1]} $"
+        add_order(item)
+    elif choice.strip() != "":
+        print("❌ Invalid choice!")
+
+
+def show_beverages():
+    print("\n--- ☕ Beverages ---")
+    beverages = {
+        "1": ("Coffee / Tea", 2),
+        "2": ("Milkshake", 5),
+        "3": ("Iced Coffee", 3),
+        "4": ("Sprite", 2),
+        "5": ("Water", 2)
+    }
+    for key, (name, price) in beverages.items():
+        print(f"{key}. {name} - {price} $")
+
+    choice = input("\nEnter the item number to order (press Enter to go back): ")
+    if choice in beverages:
+        item = f"{beverages[choice][0]} - {beverages[choice][1]} $"
+        add_order(item)
+    elif choice.strip() != "":
+        print("❌ Invalid choice!")
+
+
+def save_orders_to_file():
+    """Saves the orders to a text file"""
+    with open("orders.txt", "w") as file:
+        if not orders:
+            file.write("No orders have been made.\n")
         else:
-            print("❌ No such plan was found.")
+            file.write("--- Your Bill ---\n")
+            total = 0
+            for item in orders:
+                file.write(f"- {item}\n")
+                price = int(item.split("-")[-1].replace("$", "").strip())
+                total += price
+            file.write(f"\nTotal Amount: {total} $\n")
+            file.write("Thank you for dining with us!\n")
+
+
+def load_previous_orders():
+    """Loads previous orders from the file, if it exists"""
+    try:
+        with open("orders.txt", "r") as file:
+            print("\n📂 Previous Orders:\n")
+            print(file.read())
     except FileNotFoundError:
-        print("There is no plan file yet. Please add a plan first.")
+        print("\nNo previous orders found.")
+
+
+def show_bill():
+    """Displays the list of orders and the total amount"""
+    print("\n--- 🧾 Your Bill ---")
+    if not orders:
+        print("No orders have been made yet.")
+    else:
+        total = 0
+        for item in orders:
+            print(f"- {item}")
+            price = int(item.split("-")[-1].replace("$", "").strip())
+            total += price
+        print(f"\n💰 Total Amount: {total} $")
+
+    print("\n🍽️ Thank you for dining with us! See you again!")
+
+    # 💾 Save orders to file when bill is shown
+    save_orders_to_file()
+    print("🗂️ Your order has been saved to 'orders.txt'.")
+
 
 def main():
+    load_previous_orders()  # Show previous orders if any
+    first_selection_made = False
     while True:
-        show_menu()
-        choice = input("Your choice (1-5): ")
+        if not first_selection_made:
+            show_menu()
+        else:
+            show_question()
+            first_selection_made = True
+
+        choice = input("\nEnter a Choice (1-6): ")
+
+        if choice in ("1", "2", "3", "4", "5"):
+            first_selection_made = True
+
         if choice == "1":
-            add_plan()
+            show_breakfast()
         elif choice == "2":
-            show_plans()
+            show_starters()
         elif choice == "3":
-            search_by_date()
+            show_mains()
         elif choice == "4":
-            plan_delete()
+            show_desserts()
         elif choice == "5":
-            print("📘 The program is closing...")
+            show_beverages()
+        elif choice == "6":
+            show_bill()
             break
         else:
-            print("Invalid selection, please enter 1-5.")
+            print("❌ Invalid selection! Please enter a number between 1 and 6.")
+
 
 if __name__ == "__main__":
     main()
